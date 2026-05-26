@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngoc Minh Tran — Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1117;
+    --bg2: #131820;
+    --surface: #161d28;
+    --border: rgba(255,255,255,0.07);
+    --text: #c8d0dc;
+    --text-muted: #5a6478;
+    --text-dim: #3a4255;
+    --accent: #38bdf8;
+    --accent2: #7c9cbf;
+    --white: #eef2f7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(14,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 60% at 60% 40%, black 0%, transparent 70%);
+    opacity: 0.4;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%);
+    top: 10%; right: 5%;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1.05;
+    color: var(--white);
+    max-width: 800px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+    text-align: center;
+  }
+  .hero-title em { font-style: italic; color: var(--accent2); }
+  .hero-sub {
+    margin-top: 32px;
+    max-width: 520px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+    text-align: center;
+  }
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-badge {
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.0s forwards;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.25);
+    padding: 8px 16px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: '🏆';
+    font-size: 13px;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #0a0e14;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--white); }
+
+  /* SECTION BASE */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1200px;
+    width: 100%;
+  }
+  .about-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+  .about-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+  .about-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .about-subsection-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+  .strengths-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .strengths-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .strengths-list li::before {
+    content: '✓';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .skill-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    border: 1px solid rgba(124,156,191,0.25);
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* Education & Award cards */
+  .info-cards { display: flex; flex-direction: column; gap: 16px; }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .info-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .info-card-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .info-card-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .info-card-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 8px;
+  }
+
+  /* PROJECTS */
+  #projects {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .projects-header { margin-bottom: 80px; width: 100%; max-width: 1200px; }
+  .projects-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--white);
+    line-height: 1.15;
+    max-width: 500px;
+    margin-top: 12px;
+  }
+
+  .project-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    padding: 80px 0;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+  }
+  .project-item:last-child { border-bottom: 1px solid var(--border); }
+  .project-item.reverse { direction: rtl; }
+  .project-item.reverse > * { direction: ltr; }
+
+  .project-content { padding-right: 60px; }
+  .project-item.reverse .project-content { padding-right: 0; padding-left: 60px; }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+  .project-num span { color: var(--accent); }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+    transition: color 0.2s;
+  }
+  .project-item:hover .project-title { color: var(--accent); }
+
+  .project-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .project-highlights { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .project-highlights li {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .project-highlights li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  .project-links { display: flex; gap: 12px; margin-bottom: 20px; }
+  .project-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid rgba(56,189,248,0.25);
+    padding: 5px 14px;
+    border-radius: 100px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .project-link:hover { background: rgba(56,189,248,0.1); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 100px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .project-item:hover .tag { border-color: rgba(56,189,248,0.3); color: var(--accent2); }
+
+  .project-image {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--surface);
+  }
+  .project-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scene-etl   { background: linear-gradient(160deg, #0d1f2d 0%, #091520 100%); }
+  .scene-cloud { background: linear-gradient(160deg, #1a1a2e 0%, #10101e 100%); }
+  .scene-ml    { background: linear-gradient(160deg, #0d2020 0%, #091515 100%); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact-inner { max-width: 800px; width: 100%; }
+  .contact-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 4vw, 60px);
+    color: var(--white);
+    margin-bottom: 20px;
+    margin-top: 12px;
+  }
+  .contact-body {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+  .contact-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 48px; }
+  .contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .contact-card:hover { border-color: rgba(56,189,248,0.3); }
+  .card-icon {
+    width: 40px; height: 40px;
+    background: rgba(56,189,248,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .card-value { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text); }
+  .card-sub { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+  /* FOOTER */
+  footer {
+    background: #080c11;
+    border-top: 1px solid var(--border);
+    padding: 80px 60px 40px;
+    text-align: center;
+  }
+  .footer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+  .footer-divider { border: none; border-top: 1px solid var(--border); max-width: 600px; margin: 0 auto 40px; }
+  .footer-email { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .footer-open {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 32px;
+  }
+  .footer-socials {
+    display: flex; justify-content: center; align-items: center;
+    gap: 32px; margin-bottom: 60px;
+    font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-muted);
+  }
+  .footer-socials a { color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+  .footer-socials a:hover { color: var(--white); }
+  .footer-socials .sep { color: var(--text-dim); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 24px;
+  }
+  .footer-nav { display: flex; gap: 32px; }
+  .footer-nav a { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .footer-nav a:hover { color: var(--text); }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section { padding: 80px 24px; }
+    #hero { padding: 0 24px 60px; }
+    .about-inner { grid-template-columns: 1fr; }
+    .project-item { grid-template-columns: 1fr; gap: 40px; }
+    .project-item.reverse { direction: ltr; }
+    .project-content { padding-right: 0 !important; padding-left: 0 !important; }
+    .project-image { height: 280px; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>~/</span> Ngoc Minh Tran</div>
+  <ul class="nav-links">
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Data Science Student · University of Calgary</div>
+  <h1 class="hero-title">Pipelines, models,<br><em>data that decides.</em></h1>
+  <p class="hero-sub">I build end-to-end data systems — from cloud ETL pipelines and big data infrastructure to machine learning models — turning raw data into reliable, actionable intelligence.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="hero-badge">1st Place — Data Analysis & Visualization, DS & ML Club 2025</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="section-label">About — Me</div>
+      <h2 class="about-heading">About Me</h2>
+      <p class="about-body">I'm a 3rd-year Data Science student at the University of Calgary (concentration: Chemistry), passionate about building robust data pipelines, scalable cloud infrastructure, and predictive ML models that solve real-world problems.</p>
+      <hr class="about-divider">
+      <div class="about-subsection-label">Approach</div>
+      <p class="about-body">I believe that different data need different views, Thus, my approach is to deeply understand the problem context and data characteristics, then craft tailored solutions that balance technical rigor with practical impact.</p>
+      <hr class="about-divider">
+      <div class="about-subsection-label">Core Strengths</div>
+      <ul class="strengths-list">
+        <li>Data Visualization</li>
+        <li>ETL Pipeline Development</li>
+        <li>Machine Learning</li>
+        <li>Cloud Data Infrastructure</li>
+        <li>Data Modeling</li>
+        <li>Communication, Adaptability, Problem-Solving</li>
+      </ul>
+      <hr class="about-divider">
+      <div class="about-subsection-label">Languages & Tools</div>
+      <div class="skills-grid">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">Git</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">DuckDB</span>
+        <span class="skill-pill">TensorFlow</span>
+        <span class="skill-pill">scikit-learn</span>
+        <span class="skill-pill">Tableau</span>
+        <span class="skill-pill">Streamlit</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">Excel</span>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-label">🎓 Education</div>
+          <div class="info-card-title">University of Calgary</div>
+          <div class="info-card-sub">Bachelor of Science in Data Science<br>Concentration: Chemistry · 3rd Year</div>
+          <div class="info-card-date">Sep 2022 – Jun 2027 (Expected)</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">🏆 Award</div>
+          <div class="info-card-title">1st Place — Data Analysis & Visualization</div>
+          <div class="info-card-sub">Data Science & Machine Learning Club<br>University of Calgary</div>
+          <div class="info-card-date">Apr 2025</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">☁️ Cloud & Big Data</div>
+          <div class="skills-grid" style="margin-top:4px;">
+            <span class="skill-pill">Azure Blob Storage</span>
+            <span class="skill-pill">AWS S3</span>
+            <span class="skill-pill">Apache Spark</span>
+            <span class="skill-pill">Hadoop</span>
+            <span class="skill-pill">Apache Airflow</span>
+            <span class="skill-pill">Docker</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">📍 Location</div>
+          <div class="info-card-title">Calgary, AB, Canada</div>
+          <div class="info-card-sub">Open to remote & relocation opportunities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div class="section-label">Selected Projects</div>
+    <h2 class="projects-heading">Data that speaks for itself.</h2>
+  </div>
+
+  <!-- Project 01 -->
+  <div class="project-item reveal">
+    <div class="project-content">
+      <div class="project-num"><span>01</span> — Data Engineering</div>
+      <h3 class="project-title">Canadian Daily Weather Tracker</h3>
+      <p class="project-desc">A fully automated ETL pipeline ingesting multi-metric weather data from 100+ Canadian MSC GeoMet API stations into Azure Blob Storage and PostgreSQL — orchestrated with Apache Airflow and served via a public Streamlit dashboard.</p>
+      <ul class="project-highlights">
+        <li>Reduced manual data ingestion effort by 100% via full ETL automation.</li>
+        <li>Enforced schema metadata & data validation rules for integrity across all records.</li>
+        <li>Containerized the full pipeline with Docker for reproducible deployments.</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/tranminhghj123/data_weather_daily" class="project-link" target="_blank">↗ GitHub</a>
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Azure Blob Storage</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">DuckDB</span>
+        <span class="tag">Airflow</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Apr 2026</span>
+      </div>
+    </div>
+    <div class="project-image">
+      <div class="project-img-placeholder scene-etl">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.28">
+          <rect x="10" y="20" width="40" height="28" rx="3" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="30" y="38" text-anchor="middle" font-family="monospace" font-size="8" fill="#38bdf8">API</text>
+          <line x1="50" y1="34" x2="80" y2="34" stroke="#7c9cbf" stroke-width="1" stroke-dasharray="3 2"/>
+          <rect x="80" y="20" width="40" height="28" rx="3" stroke="#7c9cbf" stroke-width="1.2"/>
+          <text x="100" y="38" text-anchor="middle" font-family="monospace" font-size="7" fill="#7c9cbf">Azure</text>
+          <line x1="120" y1="34" x2="150" y2="34" stroke="#7c9cbf" stroke-width="1" stroke-dasharray="3 2"/>
+          <rect x="150" y="20" width="40" height="28" rx="3" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="170" y="38" text-anchor="middle" font-family="monospace" font-size="7" fill="#38bdf8">PgSQL</text>
+          <rect x="10" y="75" width="180" height="1" fill="rgba(56,189,248,0.15)"/>
+          <rect x="10" y="90" width="30" height="8" rx="1" fill="rgba(56,189,248,0.2)"/>
+          <rect x="48" y="90" width="50" height="8" rx="1" fill="rgba(124,156,191,0.2)"/>
+          <rect x="106" y="90" width="40" height="8" rx="1" fill="rgba(56,189,248,0.2)"/>
+          <rect x="10" y="106" width="50" height="8" rx="1" fill="rgba(124,156,191,0.15)"/>
+          <rect x="68" y="106" width="30" height="8" rx="1" fill="rgba(56,189,248,0.15)"/>
+          <rect x="106" y="106" width="60" height="8" rx="1" fill="rgba(124,156,191,0.15)"/>
+          <rect x="10" y="122" width="40" height="8" rx="1" fill="rgba(56,189,248,0.1)"/>
+          <rect x="58" y="122" width="70" height="8" rx="1" fill="rgba(124,156,191,0.1)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 02 -->
+  <div class="project-item reverse reveal">
+    <div class="project-content">
+      <div class="project-num"><span>02</span> — Cloud & Big Data</div>
+      <h3 class="project-title">Cloud-Based Climate Data Analytics Pipeline</h3>
+      <p class="project-desc">An end-to-end ETL system processing thousands of NOAA GSOD global weather station records — extracted from AWS S3 into Azure Blob Storage, distributed across PySpark and Hadoop, and visualised with Tableau and Streamlit.</p>
+      <ul class="project-highlights">
+        <li>Scaled analytics workloads with PySpark & Hadoop across multi-year global datasets.</li>
+        <li>Cut query latency significantly via distributed computing architecture.</li>
+        <li>Delivered interactive Tableau dashboards and documented Streamlit reports.</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/tranminhghj123/Data_479_project" class="project-link" target="_blank">↗ GitHub</a>
+      </div>
+      <div class="tags">
+        <span class="tag">PySpark</span>
+        <span class="tag">Hadoop</span>
+        <span class="tag">AWS S3</span>
+        <span class="tag">Azure</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Apr 2026</span>
+      </div>
+    </div>
+    <div class="project-image">
+      <div class="project-img-placeholder scene-cloud">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.28">
+          <ellipse cx="100" cy="55" rx="60" ry="30" stroke="#38bdf8" stroke-width="1.2" fill="none"/>
+          <ellipse cx="100" cy="55" rx="35" ry="18" stroke="#7c9cbf" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
+          <circle cx="60" cy="100" r="14" stroke="#38bdf8" stroke-width="1.2"/>
+          <circle cx="100" cy="115" r="14" stroke="#7c9cbf" stroke-width="1.2"/>
+          <circle cx="140" cy="100" r="14" stroke="#38bdf8" stroke-width="1.2"/>
+          <line x1="70" y1="95" x2="90" y2="108" stroke="#7c9cbf" stroke-width="0.8"/>
+          <line x1="130" y1="95" x2="112" y2="108" stroke="#7c9cbf" stroke-width="0.8"/>
+          <line x1="60" y1="82" x2="80" y2="65" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="140" y1="82" x2="120" y2="65" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 03 -->
+  <div class="project-item reveal">
+    <div class="project-content">
+      <div class="project-num"><span>03</span> — Machine Learning</div>
+      <h3 class="project-title">World Fertility Rate Prediction</h3>
+      <p class="project-desc">Comparative study of RNN, LSTM, Lasso, and Ridge models for country-level fertility rate prediction using 20+ World Bank datasets — achieving 90% model accuracy with engineered demographic and economic time-series features.</p>
+      <ul class="project-highlights">
+        <li>Achieved 90% accuracy across RNN, LSTM, Lasso & Ridge benchmarks.</li>
+        <li>Engineered features from CSV, JSON, and API sources across 20+ World Bank datasets.</li>
+        <li>Validated data integrity at every ingestion stage before model training.</li>
+      </ul>
+      <div class="project-links">
+        <a href="https://github.com/evanpoulson/Fertility-Rate-Prediction" class="project-link" target="_blank">↗ GitHub</a>
+      </div>
+      <div class="tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">RNN</span>
+        <span class="tag">LSTM</span>
+        <span class="tag">Python</span>
+        <span class="tag">Nov 2025</span>
+      </div>
+    </div>
+    <div class="project-image">
+      <div class="project-img-placeholder scene-ml">
+        <svg width="200" height="160" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.28">
+          <polyline points="10,130 40,110 70,90 100,70 130,85 160,50 190,30" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+          <polyline points="10,130 40,120 70,100 100,95 130,75 160,70 190,55" stroke="#7c9cbf" stroke-width="1" fill="none" stroke-dasharray="4 2"/>
+          <circle cx="40" cy="110" r="3" fill="#38bdf8"/>
+          <circle cx="100" cy="70" r="3" fill="#38bdf8"/>
+          <circle cx="160" cy="50" r="3" fill="#38bdf8"/>
+          <line x1="10" y1="10" x2="10" y2="145" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <line x1="10" y1="145" x2="195" y2="145" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label">03 — Contact</div>
+    <h2 class="contact-heading">Get in Touch</h2>
+    <p class="contact-body">I'm always open to discussing data engineering projects, research collaborations, internships, or new opportunities. Reach out through any of the channels below.</p>
+    <hr class="contact-divider">
+    <div class="contact-cards">
+      <a href="mailto:tranminh0915801602@gmail.com" class="contact-card">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-label">Email</div>
+          <div class="card-value">tranminh0915801602<br>@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/ngocminhtran-uoc/" class="contact-card" target="_blank">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-label">LinkedIn</div>
+          <div class="card-value">Ngoc Minh Tran</div>
+        </div>
+      </a>
+      <a href="https://github.com/tranminhghj123/" class="contact-card" target="_blank">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-label">GitHub</div>
+          <div class="card-value">Ngoc Minh Tran</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="card-label">Location</div>
+          <div class="card-value">Calgary, AB, Canada</div>
+          <div class="card-sub">Open to remote & relocation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-label">Contact</div>
+  <h2 class="footer-heading">Let's connect</h2>
+  <hr class="footer-divider">
+  <div class="footer-open">Open to new opportunities</div>
+  <div class="footer-email">tranminh0915801602@gmail.com</div>
+  <div class="footer-socials" style="margin-top:24px;">
+    <a href="https://github.com/tranminhghj123/" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+    <span class="sep">·</span>
+    <a href="https://www.linkedin.com/in/ngocminhtran-uoc/" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <nav class="footer-nav">
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-copy">© 2025 — Ngoc Minh Tran</div>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
